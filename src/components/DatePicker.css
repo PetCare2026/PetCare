@@ -1,0 +1,106 @@
+.pc-datepicker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: 380px;
+  padding: var(--space-24);
+  background: var(--surface-default);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-16);
+}
+
+.pc-datepicker__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.pc-datepicker__nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  cursor: pointer;
+}
+
+.pc-datepicker__nav-btn:hover:not(:disabled) {
+  background: var(--action-soft);
+}
+
+.pc-datepicker__nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pc-datepicker__month {
+  flex: 1 1 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-primary);
+}
+
+.pc-datepicker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.pc-datepicker__weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.pc-datepicker__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.pc-datepicker__day:hover:not(:disabled):not(.is-selected) {
+  background: var(--action-soft);
+}
+
+.pc-datepicker__day.is-outside {
+  color: var(--text-muted);
+}
+
+.pc-datepicker__day.is-selected {
+  background: var(--action-primary);
+  color: var(--text-on-action);
+}
+
+.pc-datepicker__day:disabled {
+  color: var(--text-muted);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pc-datepicker__summary {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-muted);
+}

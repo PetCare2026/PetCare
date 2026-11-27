@@ -1,0 +1,65 @@
+.pc-result {
+  display: flex;
+  min-height: 162px;
+  overflow: hidden;
+  background: var(--surface-default);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.pc-result__photo {
+  flex: none;
+  width: 153px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.pc-result__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: 10px 10px 10px 11px;
+}
+
+.pc-result__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.pc-result__name {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--text-primary);
+}
+
+.pc-result__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* Figma: botón "Reservar" de 61×24 px; con el padding del tamaño sm desbordaba la tarjeta. */
+.pc-result__bottom .pc-btn {
+  flex: none;
+  width: 61px;
+  padding: 0;
+}
+
+.pc-result__price {
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.pc-result__price span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}

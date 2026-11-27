@@ -1,0 +1,43 @@
+.pc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-999);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.pc-badge img {
+  flex: none;
+}
+
+.pc-badge--sm {
+  height: 22px;
+}
+
+.pc-badge--md {
+  height: 31px;
+}
+
+.pc-badge--veterinaria {
+  background: var(--status-success-surface);
+  color: var(--status-success-text);
+}
+
+.pc-badge--peluqueria {
+  background: var(--purple-soft);
+  color: var(--purple-ink);
+}
+
+.pc-badge--paseo {
+  background: var(--action-soft);
+  color: var(--action-active);
+}
+
+.pc-badge--hospedaje {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}

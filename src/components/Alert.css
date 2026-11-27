@@ -1,0 +1,46 @@
+.pc-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  background: var(--status-success-surface);
+  border-radius: var(--radius-12);
+  color: var(--status-success-text);
+}
+
+.pc-alert > img {
+  flex: none;
+}
+
+.pc-alert__message {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.pc-alert__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.pc-alert__text {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Área táctil mínima de 44x44 */
+.pc-alert__dismiss {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}

@@ -1,0 +1,21 @@
+.pc-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.pc-rating img {
+  flex: none;
+}
+
+.pc-rating__score {
+  color: var(--text-primary);
+}
+
+.pc-rating__count {
+  color: var(--text-muted);
+}

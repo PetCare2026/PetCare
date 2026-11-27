@@ -1,0 +1,218 @@
+/* ── Utilidades compartidas ─────────────────────────────── */
+.page {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-16) var(--space-16) var(--space-32);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.form-error {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--status-error-text);
+}
+
+.empty-state {
+  padding: var(--space-24) 0;
+  color: var(--text-muted);
+}
+
+/* ── Login / Registro ───────────────────────────────────── */
+.auth-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: var(--space-32);
+}
+
+.auth-logo {
+  display: block;
+  width: 100%;
+  max-width: 403px;
+  height: 220px;
+  margin-top: 19px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.auth-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  width: calc(100% - 64px);
+  max-width: 329px;
+  margin-top: -21px;
+  padding: var(--space-32);
+  background: var(--surface-default);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-16);
+}
+
+.auth-screen--register {
+  justify-content: center;
+}
+
+.auth-card--register {
+  width: calc(100% - 30px);
+  max-width: 363px;
+  margin-top: 0;
+  gap: var(--space-16);
+}
+
+.auth-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  text-align: center;
+}
+
+.auth-heading--compact {
+  gap: var(--space-4);
+}
+
+.auth-heading__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--action-soft);
+  border-radius: var(--radius-999);
+}
+
+.auth-heading__subtitle {
+  color: var(--text-muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+}
+
+.auth-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.auth-account-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.auth-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--action-primary);
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+.auth-link:hover {
+  color: var(--action-active);
+}
+
+/* ── Dashboard ──────────────────────────────────────────── */
+.dashboard {
+  gap: var(--space-24);
+  padding-inline: 23px;
+}
+
+.dashboard__categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-24) 23px;
+  margin-top: 0;
+}
+
+.dashboard__nearby {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-top: var(--space-8);
+}
+
+/* ── Resultados ─────────────────────────────────────────── */
+.results {
+  gap: var(--space-24);
+  padding-inline: 20px;
+  padding-top: var(--space-24);
+}
+
+.results__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.card-list--results {
+  gap: var(--space-24);
+}
+
+/* ── Perfil y reserva ───────────────────────────────────── */
+.profile {
+  gap: var(--space-16);
+}
+
+.profile__back {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.profile__photo {
+  display: block;
+  width: calc(100% - 24px);
+  height: 198px;
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.profile__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-inline: var(--space-12);
+}
+
+.profile__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-left: -5px;
+}
+
+.profile__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.profile__submit {
+  width: 100%;
+  max-width: 292px;
+  margin: var(--space-8) auto 0;
+}

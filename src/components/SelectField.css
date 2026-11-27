@@ -1,0 +1,39 @@
+.pc-select-menu {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) 0;
+  background: var(--surface-default);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-8);
+  outline: none;
+}
+
+.pc-select-menu__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 48px;
+  padding: 0 var(--space-16);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.pc-select-menu__option > span {
+  flex: 1 1 0;
+}
+
+.pc-select-menu__option.is-active {
+  background: color-mix(in srgb, var(--action-soft) 45%, var(--surface-default));
+}
+
+.pc-select-menu__option.is-selected {
+  background: var(--action-soft);
+  color: var(--action-active);
+}
+
+.pc-select-menu:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

@@ -1,0 +1,44 @@
+.pc-nearby {
+  display: flex;
+  align-items: stretch;
+  min-height: 134px;
+  overflow: hidden;
+  background: var(--surface-default);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-16);
+}
+
+.pc-nearby:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.pc-nearby__photo {
+  flex: none;
+  width: 156px;
+  object-fit: cover;
+}
+
+.pc-nearby__summary {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16);
+}
+
+.pc-nearby__name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--text-primary);
+}
+
+.pc-nearby__specialty {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-muted);
+}

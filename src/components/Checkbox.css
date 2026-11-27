@@ -1,0 +1,72 @@
+.pc-check-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pc-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.pc-check__input {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.pc-check__box {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: var(--surface-default);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-4);
+}
+
+.pc-check__input:checked + .pc-check__box {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+}
+
+.pc-check__input:checked + .pc-check__box::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--text-on-action);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.pc-check__input:focus-visible + .pc-check__box {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.pc-check__input[aria-invalid='true'] + .pc-check__box {
+  border-color: var(--status-error-text);
+}
+
+.pc-check__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-primary);
+}
+
+.pc-check__error {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--status-error-text);
+}
