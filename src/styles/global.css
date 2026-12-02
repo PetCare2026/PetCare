@@ -145,7 +145,7 @@ input {
   border: 0;
 }
 
-/* Contenedor móvil: el diseño es de 393 px de ancho */
+/* Contenedor base: móvil (393 px–480 px) y pantalla completa en desktop */
 .screen {
   position: relative;
   width: 100%;
@@ -155,8 +155,14 @@ input {
   background: var(--background-canvas);
 }
 
-@media (min-width: 481px) {
+@media (min-width: 481px) and (max-width: 767px) {
   .screen {
     box-shadow: 0 0 0 1px var(--border-subtle);
+  }
+}
+
+@media (min-width: 768px) {
+  .screen {
+    max-width: none;
   }
 }

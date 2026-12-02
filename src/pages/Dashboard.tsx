@@ -23,7 +23,7 @@ export default function Dashboard() {
     <div className="screen">
       <NavBar />
       <main className="page dashboard">
-        <form role="search" onSubmit={handleSearch}>
+        <form className="dashboard__search" role="search" onSubmit={handleSearch}>
           <Field
             label="Buscar servicio"
             name="q"
@@ -37,30 +37,38 @@ export default function Dashboard() {
           />
         </form>
 
-        <nav className="dashboard__categories" aria-label="Categorías de servicio">
-          {CATEGORIES.map((category) => (
-            <Button key={category.id} variant="secondary" to={`/resultados?categoria=${category.id}`}>
-              {category.label}
+        <div className="dashboard__content">
+          <section className="dashboard__services" aria-labelledby="services-title">
+            <h2 id="services-title" className="t-h3 dashboard__services-title">
+              Principales servicios
+            </h2>
+
+            <nav className="dashboard__categories" aria-label="Categorías de servicio">
+              {CATEGORIES.map((category) => (
+                <Button key={category.id} variant="secondary" to={`/resultados?categoria=${category.id}`}>
+                  {category.label}
+                </Button>
+              ))}
+            </nav>
+
+            <Button size="lg" fullWidth className="dashboard__urgent-btn" to="/resultados?urgencia=1">
+              Buscar atención de urgencia
             </Button>
-          ))}
-        </nav>
+          </section>
 
-        <Button size="lg" fullWidth to="/resultados?urgencia=1">
-          Buscar atención de urgencia
-        </Button>
-
-        <section className="dashboard__nearby" aria-labelledby="nearby-title">
-          <h2 id="nearby-title" className="t-h3">
-            Cerca de ti
-          </h2>
-          <ul className="card-list">
-            {PROVIDERS.map((provider) => (
-              <li key={provider.id}>
-                <NearbyServiceCard provider={provider} />
-              </li>
-            ))}
-          </ul>
-        </section>
+          <section className="dashboard__nearby" aria-labelledby="nearby-title">
+            <h2 id="nearby-title" className="t-h3">
+              Cerca de ti
+            </h2>
+            <ul className="card-list">
+              {PROVIDERS.map((provider) => (
+                <li key={provider.id}>
+                  <NearbyServiceCard provider={provider} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </main>
     </div>
   );
