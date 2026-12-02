@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import iconSearch from '../assets/icons/search.svg';
+import { Alert } from '../components/Alert';
 import { Button } from '../components/Button';
 import { Field } from '../components/Field';
 import { NavBar } from '../components/NavBar';
@@ -9,9 +10,37 @@ import { CATEGORIES } from '../data/categories';
 import { PROVIDERS } from '../data/providers';
 import './pages.css';
 
+type BookingAlert = {
+  title: string;
+  message: string;
+};
+
+type DashboardLocationState = {
+  bookingAlert?: BookingAlert;
+};
+
 export default function Dashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [query, setQuery] = useState('');
+  const [bookingAlert, setBookingAlert] = useState<BookingAlert | null>(
+    () => (location.state as DashboardLocationState | null)?.bookingAlert ?? null,
+  );
+
+  useEffect(() => {
+    const stateAlert = (location.state as DashboardLocationState | null)?.bookingAlert;
+    if (!stateAlert) return;
+
+    setBookingAlert(stateAlert);
+    // Limpiar el state de la ruta evita que la alerta vuelva a mostrarse al recargar.
+    navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
+  }, [location.pathname, location.search, location.state, navigate]);
+
+  useEffect(() => {
+    if (!bookingAlert) return;
+    const timeoutId = window.setTimeout(() => setBookingAlert(null), 6000);
+    return () => window.clearTimeout(timeoutId);
+  }, [bookingAlert]);
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,6 +51,13 @@ export default function Dashboard() {
   return (
     <div className="screen">
       <NavBar />
+      {bookingAlert && (
+        <div className="floating-alert">
+          <Alert title={bookingAlert.title} onDismiss={() => setBookingAlert(null)}>
+            {bookingAlert.message}
+          </Alert>
+        </div>
+      )}
       <main className="page dashboard">
         <form className="dashboard__search" role="search" onSubmit={handleSearch}>
           <Field
