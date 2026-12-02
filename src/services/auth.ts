@@ -1,7 +1,7 @@
 /**
  * Capa de autenticación.
  *
- * ⚠️ Implementación SIMULADA: acepta cualquier usuario/contraseña no vacíos y
+ * Smplementación SIMULADA: acepta cualquier usuario/contraseña no vacíos y
  * guarda la sesión en localStorage. Es el único punto que hay que reemplazar
  * por llamadas reales al backend (por ejemplo `POST ${API_URL}/auth/login`).
  */

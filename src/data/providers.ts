@@ -2,7 +2,6 @@ import type { ServiceCategory } from './categories';
 
 /**
  * Datos de ejemplo tomados del diseño de Figma.
- * Reemplazar por llamadas a la API cuando el backend esté disponible.
  */
 export type Provider = {
   id: string;
@@ -25,8 +24,8 @@ export type ServiceOffer = {
 
 export const PROVIDERS: Provider[] = [
   {
-    id: 'lucia-martinez',
-    name: 'Dra. Lucía Martínez',
+    id: 'lucia-caminos',
+    name: 'Dra. Lucía Caminos',
     specialty: 'Veterinaria',
     categories: ['veterinaria', 'peluqueria'],
     rating: '4,9',
@@ -45,7 +44,7 @@ export const PROVIDERS: Provider[] = [
 export const OFFERS: ServiceOffer[] = [
   {
     id: 'consulta-domicilio',
-    providerId: 'lucia-martinez',
+    providerId: 'lucia-caminos',
     name: 'Consulta veterinaria a domicilio',
     category: 'veterinaria',
     rating: '4,9',
@@ -54,7 +53,7 @@ export const OFFERS: ServiceOffer[] = [
   },
   {
     id: 'corte-de-pelo',
-    providerId: 'lucia-martinez',
+    providerId: 'lucia-caminos',
     name: 'Corte de pelo',
     category: 'peluqueria',
     rating: '4,9',
@@ -63,7 +62,7 @@ export const OFFERS: ServiceOffer[] = [
   },
   {
     id: 'paseo-caninos',
-    providerId: 'lucia-martinez',
+    providerId: 'lucia-caminos',
     name: 'Paseo a caninos',
     category: 'paseo',
     rating: '4,9',
@@ -72,7 +71,7 @@ export const OFFERS: ServiceOffer[] = [
   },
   {
     id: 'cuidado-temporal',
-    providerId: 'lucia-martinez',
+    providerId: 'lucia-caminos',
     name: 'Cuidado temporal',
     category: 'hospedaje',
     rating: '4,9',

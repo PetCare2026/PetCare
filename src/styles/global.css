@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────────────────
-   Tokens de diseño (variables de Figma → CSS custom properties)
+   Tokens de diseño (UIKit de Figma)
    ─────────────────────────────────────────────────────────── */
 :root {
   /* Color */
@@ -20,7 +20,6 @@
   --purple-ink: #6b21a8;
   --blue-soft: #eff6ff;
   --blue-ink: #1e40af;
-  /* No existe en Figma todavía: color para mensajes de error de formulario */
   --status-error-text: #b91c1c;
 
   /* Espaciado */
@@ -102,27 +101,32 @@ input {
   font-weight: 700;
   line-height: 36px;
 }
+
 .t-h3 {
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
 }
+
 .t-body-large {
   font-size: 18px;
   font-weight: 400;
   line-height: 28px;
 }
+
 .t-body {
   font-size: 16px;
   font-weight: 400;
   line-height: 24px;
 }
+
 .t-label {
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
 }
+
 .t-caption {
   font-size: 12px;
   font-weight: 500;
