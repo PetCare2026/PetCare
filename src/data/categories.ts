@@ -14,8 +14,6 @@ export type CategoryInfo = {
   icon: string;
 };
 
-// En Figma la categoría de alojamiento se llama "Cuidado" en badges/dashboard
-// y "Hospedaje" en el menú de selección; se conservan ambos textos.
 export const CATEGORIES: CategoryInfo[] = [
   { id: 'veterinaria', label: 'Veterinaria', optionLabel: 'Veterinaria', icon: iconVeterinaria },
   { id: 'peluqueria', label: 'Peluquería', optionLabel: 'Peluquería', icon: iconPeluqueria },
