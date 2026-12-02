@@ -8,6 +8,7 @@
   background: var(--surface-default);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-16);
+  box-shadow: 0 12px 28px rgba(26, 26, 26, 0.12);
 }
 
 .pc-datepicker__nav {
