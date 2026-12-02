@@ -23,6 +23,29 @@
   color: var(--text-muted);
 }
 
+.floating-alert {
+  position: fixed;
+  top: var(--space-16);
+  inset-inline: var(--space-16);
+  z-index: 100;
+  max-width: 448px;
+  margin-inline: auto;
+  border-radius: var(--radius-12);
+  box-shadow: 0 12px 28px rgba(26, 26, 26, 0.14);
+  animation: floating-alert-in 0.22s ease-out;
+}
+
+@keyframes floating-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ── Login / Registro ───────────────────────────────────── */
 .auth-screen {
   display: flex;
@@ -260,6 +283,13 @@
 @media (min-width: 768px) {
   .page {
     padding: var(--space-32) var(--space-32) 48px;
+  }
+
+  .floating-alert {
+    top: var(--space-24);
+    inset-inline: auto var(--space-24);
+    width: min(420px, calc(100% - 48px));
+    margin-inline: 0;
   }
 
   .auth-screen {

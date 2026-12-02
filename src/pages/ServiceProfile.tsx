@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import photo from '../assets/images/service-photo.png';
-import { Alert } from '../components/Alert';
 import { Button } from '../components/Button';
 import { Checkbox } from '../components/Checkbox';
 import { DateField } from '../components/DateField';
@@ -35,7 +34,6 @@ export default function ServiceProfile() {
   const [accepted, setAccepted] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
 
   if (!provider) {
     return (
@@ -63,17 +61,25 @@ export default function ServiceProfile() {
     if (!date) next.date = 'Selecciona una fecha disponible.';
     if (!accepted) next.terms = 'Debes aceptar las condiciones y términos de uso.';
     setErrors(next);
-    setConfirmed(false);
     if (next.service || next.date || next.terms || !date || !isCategory(service)) return;
 
     setSubmitting(true);
     try {
       await createBooking({ providerId: provider.id, category: service, date: toISODate(date) });
-      setConfirmed(true);
-      setService('');
-      setDate(null);
-      setAccepted(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const titlePrefix = provider.name.startsWith('Dra.')
+        ? 'la Dra. '
+        : provider.name.startsWith('Dr.')
+          ? 'el Dr. '
+          : '';
+      navigate('/dashboard', {
+        replace: true,
+        state: {
+          bookingAlert: {
+            title: 'Reserva creada correctamente',
+            message: `Tu cita con ${titlePrefix}${firstName} está confirmada.`,
+          },
+        },
+      });
     } catch {
       setErrors({ form: 'No pudimos confirmar tu reserva. Inténtalo de nuevo.' });
     } finally {
@@ -90,12 +96,6 @@ export default function ServiceProfile() {
             ← Volver atrás
           </Button>
         </div>
-
-        {confirmed && (
-          <Alert title="Reserva confirmada" onDismiss={() => setConfirmed(false)}>
-            {`Tu cita con ${provider.name.startsWith('Dra.') ? 'la Dra.' : provider.name.startsWith('Dr.') ? 'el Dr.' : ''} ${firstName} está confirmada. Consulta los detalles en Mis reservas.`}
-          </Alert>
-        )}
 
         <img className="profile__photo" src={photo} alt={`Foto de ${provider.name}`} />
 
