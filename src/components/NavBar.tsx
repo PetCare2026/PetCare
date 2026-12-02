@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import logo from '../assets/images/logo-navbar.png';
 import './NavBar.css';
@@ -15,9 +15,9 @@ export function NavBar() {
 
   return (
     <header className="pc-navbar">
-      <div className="pc-navbar__brand">
+      <Link to="/dashboard" className="pc-navbar__brand" aria-label="PetCare — Ir al inicio">
         <img src={logo} alt="PetCare" />
-      </div>
+      </Link>
       <button type="button" className="pc-navbar__logout" onClick={handleLogout}>
         <span>Cerrar sesión</span>
       </button>

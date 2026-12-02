@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import logo from '../assets/images/logo-petcare.png';
 import { Button } from '../components/Button';
 import { Field } from '../components/Field';
 import './pages.css';
@@ -34,6 +35,7 @@ function validate(values: FormValues): Errors {
 export default function Register() {
   const { user, register } = useAuth();
   const navigate = useNavigate();
+  const passwordHelpId = useId();
   const [values, setValues] = useState<FormValues>({
     fullName: '',
     username: '',
@@ -78,6 +80,12 @@ export default function Register() {
 
   return (
     <main className="screen auth-screen auth-screen--register">
+      <img
+        className="auth-logo auth-logo--register"
+        src={logo}
+        alt="PetCare — Gestión de servicios para mascotas"
+      />
+
       <section className="auth-card auth-card--register" aria-labelledby="register-title">
         <div className="auth-heading auth-heading--compact">
           <h1 id="register-title" className="t-h2">
@@ -101,21 +109,30 @@ export default function Register() {
               autoComplete="email"
               {...bind('email')}
             />
-            <Field
-              label="Contraseña"
-              type="password"
-              placeholder="Crea una contraseña"
-              autoComplete="new-password"
-              help={`Contraseña: utiliza al menos ${MIN_PASSWORD_LENGTH} caracteres.`}
-              {...bind('password')}
-            />
-            <Field
-              label="Confirmar contraseña"
-              type="password"
-              placeholder="Repite tu contraseña"
-              autoComplete="new-password"
-              {...bind('confirmPassword')}
-            />
+            <div className="auth-form__password-row">
+              <div className="auth-form__password-field">
+                <Field
+                  label="Contraseña"
+                  type="password"
+                  placeholder="Crea una contraseña"
+                  autoComplete="new-password"
+                  aria-describedby={passwordHelpId}
+                  {...bind('password')}
+                />
+              </div>
+              <div className="auth-form__confirm-field">
+                <Field
+                  label="Confirmar contraseña"
+                  type="password"
+                  placeholder="Repite tu contraseña"
+                  autoComplete="new-password"
+                  {...bind('confirmPassword')}
+                />
+              </div>
+              <p id={passwordHelpId} className="pc-field__help auth-form__password-help">
+                {`Contraseña: utiliza al menos ${MIN_PASSWORD_LENGTH} caracteres.`}
+              </p>
+            </div>
           </div>
 
           {errors.form && (

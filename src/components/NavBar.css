@@ -11,9 +11,11 @@
 .pc-navbar__brand {
   position: relative;
   flex: none;
+  display: block;
   width: 75px;
   height: 82px;
   overflow: hidden;
+  border-radius: var(--radius-8);
 }
 
 .pc-navbar__brand img {
@@ -23,6 +25,17 @@
   width: 200%;
   height: 100.11%;
   max-width: none;
+}
+
+@media (min-width: 768px) {
+  .pc-navbar {
+    padding: 0 var(--space-32);
+  }
+
+  .pc-navbar__brand {
+    width: 84px;
+    height: 90px;
+  }
 }
 
 /* "Cerrar sesión": superficie primaria de 48px dentro de un anillo de 2px */

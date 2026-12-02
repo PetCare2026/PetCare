@@ -14,14 +14,15 @@ export type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & {
 
 /** PetCare/Field: etiqueta persistente, control de 48px y ayuda/error asociados. */
 export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
-  { label, help, error, icon, id, ...input },
+  { label, help, error, icon, id, 'aria-describedby': extraDescribedBy, ...input },
   ref,
 ) {
   const autoId = useId();
   const inputId = id ?? autoId;
   const helpId = `${inputId}-help`;
   const errorId = `${inputId}-error`;
-  const describedBy = [error ? errorId : '', help ? helpId : ''].filter(Boolean).join(' ') || undefined;
+  const describedBy =
+    [error ? errorId : '', help ? helpId : '', extraDescribedBy].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className="pc-field">
@@ -35,8 +36,8 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
           id={inputId}
           className="pc-field__input"
           aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
           {...input}
+          aria-describedby={describedBy}
         />
       </div>
       {error && (
