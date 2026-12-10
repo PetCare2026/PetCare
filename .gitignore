@@ -10,3 +10,6 @@ dist
 # Herramientas locales
 .claude/
 .codegraph/
+
+# Reportes de pruebas
+coverage/
