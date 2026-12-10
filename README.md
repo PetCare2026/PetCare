@@ -118,8 +118,30 @@ Otros comandos:
 | `npm run build`     | Comprueba los tipos y genera la versión en `dist/`   |
 | `npm run preview`   | Sirve en local lo generado en `dist/`                 |
 | `npm run typecheck` | Solo comprueba los tipos, sin generar archivos        |
+| `npm test`          | Corre todas las pruebas una vez                       |
+| `npm run test:watch` | Corre las pruebas y las repite al guardar cambios    |
+| `npm run test:coverage` | Corre las pruebas y mide la cobertura (mínimo 85 %) |
 
 `npm run build` no abre la aplicación. Después de un build correcto, `npm run preview` la sirve como quedaría publicada.
+
+## Pruebas
+
+Las pruebas unitarias y de componentes usan [Vitest](https://vitest.dev/) con
+[React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+Cada archivo de prueba va junto al archivo que prueba, con la terminación
+`.test.ts` o `.test.tsx` (por ejemplo `src/lib/format.test.ts`).
+
+```bash
+npm test                # corre todas las pruebas
+npm run test:coverage   # corre las pruebas y genera el reporte de cobertura
+```
+
+El reporte de cobertura aparece en la terminal y en `coverage/index.html`.
+Si la cobertura baja del 85 % en líneas, funciones o ramas, el comando falla.
+
+En `src/test/` están la configuración común (`setup.ts`) y utilidades para
+renderizar con el router y la sesión (`utils.tsx`): `renderWithProviders`,
+`renderAtRoute` y `loginAs`.
 
 ## Instrucciones de funcionamiento
 
